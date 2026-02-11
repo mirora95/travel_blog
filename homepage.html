@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Blog - Home</title>
+    <!-- Internal CSS for homepage styling -->
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* Number blocks container */
+        .number-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+        
+        /* Individual number blocks */
+        .number-block {
+            width: 150px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+            font-weight: bold;
+            color: white;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Color assignments for each number block */
+        .block-1 {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+        }
+        
+        .block-2 {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+        }
+        
+        .block-3 {
+            background: linear-gradient(135deg, #ffd93d, #ff6b6b);
+        }
+        
+        .block-4 {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+        }
+        
+        /* Hover effects for number blocks */
+        .number-block:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.25);
+        }
+        
+        /* Destination lists container */
+        .destination-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-top: 30px;
+            display: none; /* Initially hidden */
+        }
+        
+        .destination-container:target {
+            display: block; /* Show when targeted by anchor link */
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Continent heading styling */
+        .continent-heading {
+            color: #1a2980;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #26d0ce;
+        }
+        
+        /* Country list styling */
+        .country-list {
+            margin-bottom: 30px;
+        }
+        
+        .country-name {
+            color: #ff6b6b;
+            font-size: 1.6rem;
+            margin: 15px 0 10px 0;
+        }
+        
+        /* Ordered list for countries */
+        ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+        
+        ol li {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+        
+        /* Unordered list for cities */
+        ul {
+            margin-left: 50px;
+            list-style-type: square;
+            margin-bottom: 20px;
+        }
+        
+        ul li {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+            color: #34495e;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #7f8c8d;
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        /* Instructions */
+        .instructions {
+            text-align: center;
+            margin: 20px 0 40px 0;
+            font-style: italic;
+            color: #555;
+            font-size: 1.1rem;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .number-block {
+                width: 120px;
+                height: 120px;
+                font-size: 3.5rem;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header section with title and description -->
+    <header>
+        <h1>Travel Blog Explorer</h1>
+        <p class="subtitle">Discover amazing destinations around the world</p>
+    </header>
+    
+    <!-- Instructions for user -->
+    <div class="instructions">
+        <p>Click on any number below to explore travel destinations in that region</p>
+    </div>
+    
+    <!-- Interactive number blocks -->
+    <div class="number-container">
+        <a href="#europe" class="number-block block-1">1</a>
+        <a href="#asia" class="number-block block-2">2</a>
+        <a href="#america" class="number-block block-3">3</a>
+        <a href="#africa" class="number-block block-4">4</a>
+    </div>
+    
+    <!-- Europe destinations (shown when block 1 is clicked) -->
+    <div id="europe" class="destination-container">
+        <h2 class="continent-heading">Europe</h2>
+        
+        <div class="country-list">
+            <h3 class="country-name">France</h3>
+            <ol>
+                <li>Paris
+                    <ul>
+                        <li>Eiffel Tower</li>
+                        <li>Louvre Museum</li>
+                        <li>Notre-Dame Cathedral</li>
+                    </ul>
+                </li>
+                <li>Nice
+                    <ul>
+                        <li>Promenade des Anglais</li>
+                        <li>Castle Hill</li>
+                        <li>Marc Chagall Museum</li>
+                    </ul>
+                </li>
+                <li>Lyon
+                    <ul>
+                        <li>Basilica of Notre-Dame de Fourvière</li>
+                        <li>Vieux Lyon</li>
+                        <li>Parc de la Tête d'Or</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+        
+        <div class="country-list">
+            <h3 class="country-name">Italy</h3>
+            <ol>
+                <li>Rome
+                    <ul>
+                        <li>Colosseum</li>
+                        <li>Roman Forum</li>
+                        <li>Trevi Fountain</li>
+                    </ul>
+                </li>
+                <li>Venice
+                    <ul>
+                        <li>Grand Canal</li>
+                        <li>St. Mark's Square</li>
+                        <li>Rialto Bridge</li>
+                    </ul>
+                </li>
+                <li>Florence
+                    <ul>
+                        <li>Florence Cathedral</li>
+                        <li>Uffizi Gallery</li>
+                        <li>Ponte Vecchio</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+        
+        <div class="country-list">
+            <h3 class="country-name">Greece</h3>
+            <ol>
+                <li>Athens
+                    <ul>
+                        <li>Acropolis</li>
+                        <li>Parthenon</li>
+                        <li>Plaka Neighborhood</li>
+                    </ul>
+                </li>
+                <li>Santorini
+                    <ul>
+                        <li>Oia Village</li>
+                        <li>Red Beach</li>
+                        <li>Akrotiri Archaeological Site</li>
+                    </ul>
+                </li>
+                <li>Crete
+                    <ul>
+                        <li>Palace of Knossos</li>
+                        <li>Samaria Gorge</li>
+                        <li>Elafonisi Beach</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    
+    <!-- Asia destinations (shown when block 2 is clicked) -->
+    <div id="asia" class="destination-container">
+        <h2 class="continent-heading">Asia</h2>
+        
+        <div class="country-list">
+            <h3 class="country-name">Japan</h3>
+            <ol>
+                <li>Tokyo
+                    <ul>
+                        <li>Shibuya Crossing</li>
+                        <li>Tokyo Skytree</li>
+                        <li>Senso-ji Temple</li>
+                    </ul>
+                </li>
+                <li>Kyoto
+                    <ul>
+                        <li>Fushimi Inari Shrine</li>
+                        <li>Kinkaku-ji (Golden Pavilion)</li>
+                        <li>Arashiyama Bamboo Grove</li>
+                    </ul>
+                </li>
+                <li>Osaka
+                    <ul>
+                        <li>Osaka Castle</li>
+                        <li>Dotonbori District</li>
+                        <li>Universal Studios Japan</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+        
+        <div class="country-list">
+            <h3 class="country-name">China</h3>
+            <ol>
+                <li>Beijing
+                    <ul>
+                        <li>Great Wall of China</li>
+                        <li>Forbidden City</li>
+                        <li>Temple of Heaven</li>
+                    </ul>
+                </li>
+                <li>Shanghai
+                    <ul>
+                        <li>The Bund</li>
+                        <li>Shanghai Tower</li>
+                        <li>Yu Garden</li>
+                    </ul>
+                </li>
+                <li>Xi'an
+                    <ul>
+                        <li>Terracotta Army</li>
+                        <li>Xi'an City Wall</li>
+                        <li>Giant Wild Goose Pagoda</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+        
+        <div class="country-list">
+            <h3 class="country-name">India</h3>
+            <ol>
+                <li>New Delhi
+                    <ul>
+                        <li>India Gate</li>
+                        <li>Red Fort</li>
+                        <li>Qutub Minar</li>
+                    </ul>
+                </li>
+                <li>Mumbai
+                    <ul>
+                        <li>Gateway of India</li>
+                        <li>Chhatrapati Shivaji Terminus</li>
+                        <li>Marine Drive</li>
+                    </ul>
+                </li>
+                <li>Jaipur
+                    <ul>
+                        <li>Amber Fort</li>
+                        <li>Hawa Mahal</li>
+                        <li>City Palace</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    
+    <!-- America destinations (shown when block 3 is clicked) -->
+    <div id="america" class="destination-container">
+        <h2 class="continent-heading">America</h2>
+        
+        <div class="country-list">
+            <h3 class="country-name">USA</h3>
+            <ol>
+                <li>New York City
+                    <ul>
+                        <li>Statue of Liberty</li>
+                        <li>Times Square</li>
+                        <li>Central Park</li>
+                    </ul>
+                </li>
+                <li>Los Angeles
+                    <ul>
+                        <li>Hollywood Sign</li>
+                        <li>Santa Monica Pier</li>
+                        <li>Griffith Observatory</li>
+                    </ul>
+                </li>
+                <li>Chicago
+                    <ul>
+                        <li>Millennium Park</li>
+                        <li>Navy Pier</li>
+                        <li>Willis Tower Skydeck</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+        
+        <div class="country-list">
+            <h3 class="country-name">Brazil</h3>
+            <ol>
+                <li>Rio de Janeiro
+                    <ul>
+                        <li>Christ the Redeemer</li>
+                        <li>Sugarloaf Mountain</li>
+                        <li>Copacabana Beach</li>
+                    </ul>
+                </li>
+                <li>São Paulo
+                    <ul>
+                        <li>Paulista Avenue</li>
+                        <li>Ibirapuera Park</li>
+                        <li>Museu de Arte de São Paulo</li>
+                    </ul>
+                </li>
+                <li>Salvador
+                    <ul>
+                        <li>Pelourinho</li>
+                        <li>Elevador Lacerda</li>
+                        <li>Farol da Barra</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+        
+        <div class="country-list">
+            <h3 class="country-name">Canada</h3>
+            <ol>
+                <li>Toronto
+                    <ul>
+                        <li>CN Tower</li>
+                        <li>Royal Ontario Museum</li>
+                        <li>Distillery Historic District</li>
+                    </ul>
+                </li>
+                <li>Vancouver
+                    <ul>
+                        <li>Stanley Park</li>
+                        <li>Capilano Suspension Bridge</li>
+                        <li>Granville Island</li>
+                    </ul>
+                </li>
+                <li>Montreal
+                    <ul>
+                        <li>Notre-Dame Basilica</li>
+                        <li>Mount Royal Park</li>
+                        <li>Old Montreal</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    
+    <!-- Africa destinations (shown when block 4 is clicked) -->
+    <div id="africa" class="destination-container">
+        <h2 class="continent-heading">Africa</h2>
+        
+        <div class="country-list">
+            <h3 class="country-name">South Africa</h3>
+            <ol>
+                <li>Cape Town
+                    <ul>
+                        <li>Table Mountain</li>
+                        <li>Robben Island</li>
+                        <li>Kirstenbosch National Botanical Garden</li>
+                    </ul>
+                </li>
+                <li>Johannesburg
+                    <ul>
+                        <li>Apartheid Museum</li>
+                        <li>Constitution Hill</li>
+                        <li>Gold Reef City</li>
+                    </ul>
+                </li>
+                <li>Durban
+                    <ul>
+                        <li>Golden Mile</li>
+                        <li>uShaka Marine World</li>
+                        <li>Moses Mabhida Stadium</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+        
+        <div class="country-list">
+            <h3 class="country-name">Egypt</h3>
+            <ol>
+                <li>Cairo
+                    <ul>
+                        <li>Pyramids of Giza</li>
+                        <li>Egyptian Museum</li>
+                        <li>Khan el-Khalili Bazaar</li>
+                    </ul>
+                </li>
+                <li>Luxor
+                    <ul>
+                        <li>Valley of the Kings</li>
+                        <li>Karnak Temple</li>
+                        <li>Luxor Temple</li>
+                    </ul>
+                </li>
+                <li>Sharm El Sheikh
+                    <ul>
+                        <li>Ras Mohammed National Park</li>
+                        <li>Naama Bay</li>
+                        <li>St. Catherine's Monastery</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+        
+        <div class="country-list">
+            <h3 class="country-name">Morocco</h3>
+            <ol>
+                <li>Marrakech
+                    <ul>
+                        <li>Jemaa el-Fnaa</li>
+                        <li>Bahia Palace</li>
+                        <li>Koutoubia Mosque</li>
+                    </ul>
+                </li>
+                <li>Casablanca
+                    <ul>
+                        <li>Hassan II Mosque</li>
+                        <li>Corniche</li>
+                        <li>Old Medina</li>
+                    </ul>
+                </li>
+                <li>Fez
+                    <ul>
+                        <li>Fes el Bali</li>
+                        <li>Bou Inania Madrasa</li>
+                        <li>Chouara Tannery</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    
+    <!-- Footer with navigation -->
+    <footer>
+        <p>Travel Blog &copy; 2023 | <a href="travel-stories.html">Explore Travel Stories</a></p>
+    </footer>
+</body>
+</html>

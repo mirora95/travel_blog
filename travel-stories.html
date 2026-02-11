@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Stories - Destinations</title>
+    <!-- Internal CSS for travel stories page -->
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #8E2DE2, #4A00E0);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* Navigation */
+        .navigation {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .nav-link {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 0 10px;
+            background-color: #4A00E0;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-link:hover {
+            background-color: #8E2DE2;
+        }
+        
+        /* Table styling */
+        .table-container {
+            margin: 40px 0;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #8E2DE2, #4A00E0);
+            color: white;
+            font-size: 1.3rem;
+            padding: 20px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        /* Alternating row colors */
+        tr:nth-child(even) {
+            background-color: #f5f5f5;
+        }
+        
+        tr:nth-child(odd) {
+            background-color: white;
+        }
+        
+        /* Table borders */
+        table, th, td {
+            border: 2px solid #ddd;
+        }
+        
+        /* Hover effect for table rows */
+        tr:hover {
+            background-color: #e8f4f8;
+            transition: background-color 0.3s;
+        }
+        
+        /* Destination name styling */
+        .destination-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #4A00E0;
+            margin-bottom: 10px;
+        }
+        
+        .destination-desc {
+            color: #555;
+            line-height: 1.5;
+        }
+        
+        /* Image gallery styling */
+        .image-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .image-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+        
+        .attraction-image {
+            width: 180px;
+            height: 120px;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.3s ease;
+        }
+        
+        /* Hover effect for images */
+        .attraction-image:hover {
+            opacity: 0.7;
+            cursor: pointer;
+        }
+        
+        .image-container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        
+        /* Attraction details section */
+        .attraction-details {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 3px solid #8E2DE2;
+        }
+        
+        .detail-section {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            display: none; /* Initially hidden */
+        }
+        
+        .detail-section:target {
+            display: block; /* Show when targeted */
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .detail-heading {
+            color: #4A00E0;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .detail-content {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+        
+        .detail-image {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .detail-text {
+            flex: 1;
+        }
+        
+        .detail-text p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: #444;
+        }
+        
+        /* Back to top link */
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #4A00E0;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .back-link:hover {
+            background-color: #8E2DE2;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #7f8c8d;
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .detail-content {
+                flex-direction: column;
+            }
+            
+            .detail-image {
+                width: 100%;
+                height: auto;
+            }
+            
+            .image-gallery {
+                justify-content: center;
+            }
+            
+            th, td {
+                padding: 15px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header section -->
+    <header>
+        <h1>Travel Stories & Destinations</h1>
+        <p class="subtitle">Explore famous attractions from around the world</p>
+    </header>
+    
+    <!-- Navigation links -->
+    <div class="navigation">
+        <a href="homepage.html" class="nav-link">Back to Home</a>
+        <a href="#attraction-details" class="nav-link">Jump to Attraction Details</a>
+    </div>
+    
+    <!-- Main content: Travel destinations table -->
+    <div class="table-container">
+        <h2 style="text-align: center; color: #4A00E0; margin-bottom: 20px;">Travel Destinations</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th width="30%">Destination</th>
+                    <th width="70%">Attractions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="destination-name">Paris, France</div>
+                        <div class="destination-desc">
+                            The capital of France, known as the "City of Light", famous for its art, fashion, gastronomy, and culture.
+                        </div>
+                    </td>
+                    <td>
+                        <div class="image-gallery">
+                            <div class="image-container">
+                                <a href="#eiffel-tower">
+                                    <img src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" 
+                                         alt="Eiffel Tower" class="attraction-image">
+                                    <div class="image-caption">Eiffel Tower</div>
+                                </a>
+                            </div>
+                            <div class="image-container">
+                                <a href="#louvre">
+                                    <img src="https://images.unsplash.com/photo-1544914379-806724e61c32?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" 
+                                         alt="Louvre Museum" class="attraction-image">
+                                    <div class="image-caption">Louvre Museum</div>
+                                </a>
+                            </div>
+                            <div class="image-container">
+                                <a href="#notre-dame">
+                                    <img src="https://images.unsplash.com/photo-1583422409516-2895a77efded?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" 
+                                         alt="Notre-Dame Cathedral" class="attraction-image">
+                                    <div class="image-caption">Notre-Dame Cathedral</div>
+                                </a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="destination-name">Rome, Italy</div>
+                        <div class="destination-desc">
+                            The Eternal City, once the capital of the Roman Empire, now Italy's vibrant capital filled with ancient history.
+                        </div>
+                    </td>
+                    <td>
+                        <div class="image-gallery">
+                            <div class="image-container">
+                                <a href="#colosseum">
+                                    <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" 
+                                         alt="Colosseum" class="attraction-image">
+                                    <div class="image-caption">Colosseum</div>
+                                </a>
+                            </div>
+                            <div class="image-container">
+                                <a href="#roman-forum">
+                                    <img src="https://images.unsplash.com/photo-1592760114398-2f6c2c6a0a0f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" 
+                                         alt="Roman Forum" class="attraction-image">
+                                    <div class="image-caption">Roman Forum</div>
+                                </a>
+                            </div>
+                            <div class="image-container">
+                                <a href="#trevi-fountain">
+                                    <img src="https://images.unsplash.com/photo-1555992828-8e8a5c5c6c2b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" 
+                                         alt="Trevi Fountain" class="attraction-image">
+                                    <div class="image-caption">Trevi Fountain</div>
+                                </a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="destination-name">New York, USA</div>
+                        <div class="destination-desc">
+                            The most populous city in the United States, known as "The Big Apple", a global hub for finance, culture, and entertainment.
+                        </div>
+                    </td>
+                    <td>
+                        <div class="image-gallery">
+                            <div class="image-container">
+                                <a href="#statue-of-liberty">
+                                    <img src="https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" 
+                                         alt="Statue of Liberty" class="attraction-image">
+                                    <div class="image-caption">Statue of Liberty</div>
+                                </a>
+                            </div>
+                            <div class="image-container">
+                                <a href="#times-square">
+                                    <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" 
+                                         alt="Times Square" class="attraction-image">
+                                    <div class="image-caption">Times Square</div>
+                                </a>
+                            </div>
+                            <div class="image-container">
+                                <a href="#central-park">
+                                    <img src="https://images.unsplash.com/photo-1587332066582-21dd50b75c1b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" 
+                                         alt="Central Park" class="attraction-image">
+                                    <div class="image-caption">Central Park</div>
+                                </a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- Attraction details section (initially hidden, shown when links are clicked) -->
+    <div id="attraction-details" class="attraction-details">
+        <h2 style="text-align: center; color: #4A00E0; margin-bottom: 30px;">Attraction Details</h2>
+        <p style="text-align: center; margin-bottom: 30px; color: #666;">
+            Click on any attraction image above to view detailed information here
+        </p>
+        
+        <!-- Eiffel Tower details -->
+        <div id="eiffel-tower" class="detail-section">
+            <h3 class="detail-heading">Eiffel Tower</h3>
+            <div class="detail-content">
+                <img src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" 
+                     alt="Eiffel Tower" class="detail-image">
+                <div class="detail-text">
+                    <p>The Eiffel Tower is a wrought-iron lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower.</p>
+                    <p>Constructed from 1887 to 1889 as the centerpiece of the 1889 World's Fair, it was initially criticized by some of France's leading artists and intellectuals for its design, but it has become a global cultural icon of France and one of the most recognizable structures in the world.</p>
+                    <p>The tower is 330 meters (1,083 ft) tall, about the same height as an 81-story building, and the tallest structure in Paris. Its base is square, measuring 125 meters (410 ft) on each side.</p>
+                    <a href="#" class="back-link">Back to Top</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Louvre Museum details -->
+        <div id="louvre" class="detail-section">
+            <h3 class="detail-heading">Louvre Museum</h3>
+            <div class="detail-content">
+                <img src="https://images.unsplash.com/photo-1544914379-806724e61c32?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" 
+                     alt="Louvre Museum" class="detail-image">
+                <div class="detail-text">
+                    <p>The Louvre Museum is the world's largest art museum and a historic monument in Paris, France. A central landmark of the city, it is located on the Right Bank of the Seine in the city's 1st arrondissement (district).</p>
+                    <p>Approximately 38,000 objects from prehistory to the 21st century are exhibited over an area of 72,735 square meters (782,910 square feet). The museum is housed in the Louvre Palace, originally built as a fortress in the late 12th to 13th century under Philip II.</p>
+                    <p>The Louvre's most famous artwork is Leonardo da Vinci's Mona Lisa, which draws millions of visitors each year. Other notable works include the Venus de Milo, the Winged Victory of Samothrace, and Liberty Leading the People.</p>
+                    <a href="#" class="back-link">Back to Top</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Notre-Dame Cathedral details -->
+        <div id="notre-dame" class="detail-section">
+            <h3 class="detail-heading">Notre-Dame Cathedral</h3>
+            <div class="detail-content">
+                <img src="https://images.unsplash.com/photo-1583422409516-2895a77efded?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" 
+                     alt="Notre-Dame Cathedral" class="detail-image">
+                <div class="detail-text">
+                    <p>Notre-Dame de Paris, meaning "Our Lady of Paris", is a medieval Catholic cathedral on the Île de la Cité in the 4th arrondissement of Paris. The cathedral is consecrated to the Virgin Mary and considered to be one of the finest examples of French Gothic architecture.</p>
+                    <p>Construction began in 1163 under Bishop Maurice de Sully and was largely complete by 1260, though it was modified frequently in the following centuries. The cathedral's innovative use of the rib vault and flying buttress, its enormous and colorful rose windows, and the naturalism and abundance of its sculptural decoration set it apart from earlier Romanesque architecture.</p>
+                    <p>The cathedral suffered extensive damage during a fire in April 2019, which destroyed the spire and the oak roof. Restoration work is currently ongoing, with plans to reopen the cathedral in 2024.</p>
+                    <a href="#" class="back-link">Back to Top</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Colosseum details -->
+        <div id="colosseum" class="detail-section">
+            <h3 class="detail-heading">Colosseum</h3>
+            <div class="detail-content">
+                <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" 
+                     alt="Colosseum" class="detail-image">
+                <div class="detail-text">
+                    <p>The Colosseum is an oval amphitheatre in the centre of the city of Rome, Italy, just east of the Roman Forum. It is the largest ancient amphitheatre ever built, and is still the largest standing amphitheatre in the world today, despite its age.</p>
+                    <p>Construction began under the emperor Vespasian in AD 72 and was completed in AD 80 under his successor and heir, Titus. Further modifications were made during the reign of Domitian (81–96). The three emperors that were patrons of the work are known as the Flavian dynasty, and the amphitheatre was named the Flavian Amphitheatre by later classicists and archaeologists for its association with their family name (Flavius).</p>
+                    <p>The Colosseum could hold an estimated 50,000 to 80,000 spectators at various points in its history, having an average audience of some 65,000. It was used for gladiatorial contests and public spectacles including animal hunts, executions, re-enactments of famous battles, and dramas based on Roman mythology.</p>
+                    <a href="#" class="back-link">Back to Top</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Statue of Liberty details -->
+        <div id="statue-of-liberty" class="detail-section">
+            <h3 class="detail-heading">Statue of Liberty</h3>
+            <div class="detail-content">
+                <img src="https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" 
+                     alt="Statue of Liberty" class="detail-image">
+                <div class="detail-text">
+                    <p>The Statue of Liberty is a colossal neoclassical sculpture on Liberty Island in New York Harbor within New York City, in the United States. The copper statue, a gift from the people of France to the people of the United States, was designed by French sculptor Frédéric Auguste Bartholdi and its metal framework was built by Gustave Eiffel.</p>
+                    <p>The statue was dedicated on October 28, 1886. The statue is a figure of Libertas, a robed Roman liberty goddess. She holds a torch above her head with her right hand, and in her left hand carries a tabula ansata inscribed "JULY IV MDCCLXXVI" (July 4, 1776 in Roman numerals), the date of the U.S. Declaration of Independence.</p>
+                    <p>The statue became an icon of freedom and of the United States, and was a welcoming sight to immigrants arriving from abroad. Bartholdi was inspired by French law professor and politician Édouard René de Laboulaye, who is said to have commented in 1865 that any monument raised to American independence would properly be a joint project of the French and American peoples.</p>
+                    <a href="#" class="back-link">Back to Top</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <p>Travel Stories &copy; 2023 | <a href="homepage.html">Back to Homepage</a></p>
+    </footer>
+</body>
+</html>
